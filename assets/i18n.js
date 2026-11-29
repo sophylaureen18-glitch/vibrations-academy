@@ -437,6 +437,7 @@
     'Hauptnavigation':'Main navigation',
     'Sprache':'Language',
     'Animierte Illustration: Cyborg-Frau im Wasser hebt den Kopf und blickt nach oben':'Animated illustration: cyborg woman in the water raises her head and looks up',
+    'Animierte Illustration: Cyborg-Frau im Wasser hebt die Hand, ein blauer Schmetterling landet darauf':'Animated illustration: cyborg woman in the water raises her hand and a blue butterfly lands on it',
     'Vibrations Academy Logo':'Vibrations Academy logo',
 
     'Zertifizierte Sicherheit – Made in Germany':'Certified safety – Made in Germany',

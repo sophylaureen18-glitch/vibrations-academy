@@ -9,9 +9,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:#0B0E11}
 a{color:#F2F4F5;text-decoration:none}
-.va-stage{height:100vh;height:100svh;min-height:480px;position:relative;overflow:hidden;background:#0B0E11 url(assets/frau.jpg) 34% 45%/cover no-repeat;color:#F2F4F5;font-family:Inter,system-ui,sans-serif}
+.va-stage{height:100vh;height:100svh;min-height:480px;position:relative;overflow:hidden;background:#0B0E11 url(assets/hero-intro.jpg) 34% 45%/cover no-repeat;color:#F2F4F5;font-family:Inter,system-ui,sans-serif}
 .va-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 45%;display:block}
-#intro{transition:opacity .8s ease-in-out}
+#intro{transition:opacity .5s ease-in-out}
+/* Seitenwechsel: Schmetterling fliegt in die Kamera */
+#fly{opacity:0;transition:opacity .35s ease-in-out;pointer-events:none}
+.va-flyfade{position:fixed;inset:0;background:#0B0E11;opacity:0;pointer-events:none;z-index:50;transition:opacity .35s ease-in}
+.va-leaving #fly{opacity:1}
+.va-leaving .va-safety,.va-leaving .va-hint{opacity:0;transition:opacity .4s}
 
 /* Kopfzeile */
 .va-head{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:14px;padding:18px 28px;background:linear-gradient(180deg,rgba(6,9,18,.6) 0%,rgba(6,9,18,0) 100%)}
@@ -101,7 +106,7 @@ a{color:#F2F4F5;text-decoration:none}
   .va-nav,.va-safety,.va-tools .va-lang{background:rgba(6,10,22,.84)}
   .va-card{background:rgba(6,10,22,.88)}
 }
-@media (prefers-reduced-motion:reduce){ #intro{transition:none} .va-hint svg{animation:none} }
+@media (prefers-reduced-motion:reduce){ #intro,#fly{transition:none} .va-hint svg{animation:none} }
 
 .ft2{position:relative;z-index:2;max-width:1160px;margin:80px auto 0;padding:36px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px;border-top:1px solid rgba(127,168,255,.18)}
 .ft2 .lg{display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:14px;align-content:start}
@@ -124,8 +129,9 @@ a{color:#F2F4F5;text-decoration:none}
 </head>
 <body>
 <main class="va-stage">
-  <video id="loop" class="va-media" data-src="assets/frau-loop.mp4" poster="assets/frau-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <video id="intro" class="va-media" data-src="assets/frau-intro.mp4" poster="assets/frau-intro.jpg" muted playsinline preload="none" aria-label="Animierte Illustration: Cyborg-Frau im Wasser hebt den Kopf und blickt nach oben"></video>
+  <video id="loop" class="va-media" data-src="assets/hero-loop.mp4" poster="assets/hero-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <video id="intro" class="va-media" data-src="assets/hero-intro.mp4" poster="assets/hero-intro.jpg" muted playsinline preload="none" aria-label="Animierte Illustration: Cyborg-Frau im Wasser hebt die Hand, ein blauer Schmetterling landet darauf"></video>
+  <video id="fly" class="va-media" muted playsinline preload="none" aria-hidden="true"></video>
 
   <header class="va-head">
     <a class="va-brand" href="index.html">
@@ -208,7 +214,7 @@ a{color:#F2F4F5;text-decoration:none}
 <script>
 (function(){
   var stage=document.querySelector('.va-stage');
-  var intro=document.getElementById('intro'), loop=document.getElementById('loop'), started=false;
+  var intro=document.getElementById('intro'), loop=document.getElementById('loop'), fly=document.getElementById('fly'), started=false;
 
   /* Frau bei jeder Bildschirmgröße gut sichtbar: auf schmalen Bildschirmen mittig-links, rechts ist Platz für die Menüliste */
   var TARGET=0.37, VIDEO_RATIO=16/9;
@@ -216,14 +222,14 @@ a{color:#F2F4F5;text-decoration:none}
     var f=(stage.clientWidth/stage.clientHeight)/VIDEO_RATIO, p=34;
     if(f<0.8){ p=Math.max(0,Math.min(100,((SETS&&SETS[current]?SETS[current].x:0.335)-TARGET*f)/(1-f)*100)); }
     var pos=p.toFixed(1)+'% 45%';
-    intro.style.objectPosition=pos; loop.style.objectPosition=pos; stage.style.backgroundPosition=pos;
+    intro.style.objectPosition=pos; loop.style.objectPosition=pos; fly.style.objectPosition=pos; stage.style.backgroundPosition=pos;
   }
   var SETS=null, current='dark';
   window.addEventListener('resize', function(){ frameWoman(); });
 
   /* Motiv: die Frau im Wasser */
   SETS={
-    dark:{intro:'assets/frau-intro.mp4',loop:'assets/frau-loop.mp4',introPoster:'assets/frau-intro.jpg',loopPoster:'assets/frau-loop.jpg',still:'assets/frau.jpg',x:0.335,label:'Animierte Illustration: Cyborg-Frau im Wasser hebt den Kopf und blickt nach oben'},
+    dark:{intro:'assets/hero-intro.mp4',loop:'assets/hero-loop.mp4',introPoster:'assets/hero-intro.jpg',loopPoster:'assets/hero-loop.jpg',still:'assets/hero-intro.jpg',x:0.335,label:'Animierte Illustration: Cyborg-Frau im Wasser hebt die Hand, ein blauer Schmetterling landet darauf'},
   };
   current='dark'; frameWoman();
   var token=0, urls=[];
@@ -258,6 +264,39 @@ a{color:#F2F4F5;text-decoration:none}
   }
 
   showSet('dark');
+
+  /* Seitenwechsel: Klick auf eine andere Seite -> Schmetterling fliegt in die Kamera, die Frau schaut nach, dann neue Seite */
+  var FLY_SRC='assets/hero-flug.mp4', leaving=false, flyReady=false;
+  var flyFade=document.createElement('div'); flyFade.className='va-flyfade'; document.body.appendChild(flyFade);
+  function preloadFly(){ if(fly.src) return; fly.preload='auto'; fly.src=FLY_SRC; fly.load(); }
+  fly.addEventListener('canplaythrough', function(){ flyReady=true; });
+  loop.addEventListener('playing', function(){ setTimeout(preloadFly, 800); }, {once:true});
+  function internalTarget(a, e){
+    if(!a || e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+    if(a.target && a.target!=='_self') return null;
+    if(a.hasAttribute('download')) return null;
+    var u; try{ u=new URL(a.getAttribute('href'), location.href); }catch(x){ return null; }
+    if(u.origin!==location.origin || !/\.html?$/.test(u.pathname)) return null;
+    if(u.pathname===location.pathname || /\/(index\.html)?$/.test(u.pathname)) return null;
+    return u.href;
+  }
+  function go(href){ flyFade.style.opacity='1'; setTimeout(function(){ location.href=href; }, 380); }
+  document.addEventListener('click', function(e){
+    var a=e.target.closest && e.target.closest('a[href]'), href=internalTarget(a, e);
+    if(!href || leaving) return;
+    if(reduce || !heroVis || !flyReady || !started){ return; }   /* ohne fertiges Video: normal weiter */
+    e.preventDefault(); leaving=true;
+    try{ fly.currentTime=0; }catch(x){}
+    var p=fly.play();
+    function start(){ stage.classList.add('va-leaving'); }
+    if(p&&p.then) p.then(start).catch(function(){ go(href); }); else start();
+    var done=false; function finish(){ if(done) return; done=true; go(href); }
+    fly.addEventListener('timeupdate', function t(){ if(fly.duration && fly.currentTime>fly.duration-0.35){ fly.removeEventListener('timeupdate', t); finish(); } });
+    fly.addEventListener('ended', finish, {once:true});
+    setTimeout(finish, 4500);
+  });
+  /* Zurück-Taste: Seite aus dem Cache wieder normal zeigen */
+  window.addEventListener('pageshow', function(e){ if(e.persisted){ leaving=false; stage.classList.remove('va-leaving'); flyFade.style.transition='none'; flyFade.style.opacity='0'; void flyFade.offsetWidth; flyFade.style.transition=''; try{ fly.pause(); fly.currentTime=0; }catch(x){} } });
 
   /* Elektrischer Rand: weiche Blitzbögen, die langsam am Rand entlangziehen */
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
