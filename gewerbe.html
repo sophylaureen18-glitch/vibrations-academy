@@ -194,6 +194,12 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 
 /* Footer-Logos: LinkedIn und YouTube nebeneinander in einer Zeile */
 .ft2 .lg a:last-child{grid-column:auto;max-width:none}
+
+/* Footer-Logos: drehender Regenbogen-Ring in den Seitenfarben */
+@property --ring-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes ringspin{to{--ring-a:360deg}}
+.ft2 .lg{padding:12px;border-radius:20px;border:2px solid transparent;justify-self:start;background:linear-gradient(rgba(5,7,14,.88),rgba(5,7,14,.88)) padding-box,conic-gradient(from var(--ring-a),#00E5FF,#8A5CFF,#FF3DCB,#FFB000,#39FF88,#00E5FF) border-box;box-shadow:0 0 22px rgba(138,92,255,.28),0 0 6px rgba(0,229,255,.2);animation:ringspin 5s linear infinite}
+@media (prefers-reduced-motion:reduce){.ft2 .lg{animation:none}}
 </style><link rel="stylesheet" href="assets/fonts.css">
 </head><body>
 <section class="ac-hero"><canvas class="ac-bg ac-3d" data-panels='[{"url":"assets/gw-pruefung.jpg","ar":1.5004},{"url":"assets/gw-messung.jpg","ar":1.8515},{"url":"assets/academy-fortbildung.jpg","ar":1.7771}]' aria-label="3D-Motiv: Prüfung am Schaltschrank, Messkurven einer Netzanalyse und Trainer in der Werkstatt. Ein Seitenbild anklicken, um es in die Mitte zu holen."></canvas>
