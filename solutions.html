@@ -181,6 +181,13 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 .va-brand .va-wm{display:flex;align-items:center;letter-spacing:0}
 .va-brand .va-wm img{width:auto;height:25px;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
 @media (max-width:600px){.va-brand .va-wm{display:none}}
+
+/* Karten: dezenter, durchscheinender Hintergrund hinter der Schrift (Leiterbahnen + leichte Glut) */
+.va-card .in{border-radius:0 0 17px 17px;background-image:linear-gradient(180deg,rgba(6,10,22,.55),rgba(6,10,22,.35) 40%,rgba(6,10,22,.15)),radial-gradient(90% 80% at 100% 100%,rgba(255,52,32,.20),rgba(150,16,26,.08) 45%,rgba(0,0,0,0) 72%),radial-gradient(70% 70% at 0% 0%,rgba(61,123,255,.12),rgba(0,0,0,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 44H22L30 36H52V0' stroke='%235B86FF' stroke-opacity='.18'/%3E%3Cpath d='M44 88V64L54 54H88' stroke='%235B86FF' stroke-opacity='.15'/%3E%3Cpath d='M0 76H14L20 70' stroke='%23FF4A3A' stroke-opacity='.2'/%3E%3Cpath d='M66 0V18L74 26H88' stroke='%23FF4A3A' stroke-opacity='.17'/%3E%3C/g%3E%3Cg fill='%2300D4FF' fill-opacity='.32'%3E%3Ccircle cx='52' cy='36' r='1.6'/%3E%3Ccircle cx='22' cy='44' r='1.6'/%3E%3Ccircle cx='54' cy='54' r='1.6'/%3E%3C/g%3E%3Cg fill='%23FF5A3A' fill-opacity='.36'%3E%3Ccircle cx='20' cy='70' r='1.4'/%3E%3Ccircle cx='74' cy='26' r='1.4'/%3E%3C/g%3E%3C/svg%3E");background-size:auto,auto,auto,88px 88px}
+.va-card .in h3,.va-card .in a{text-shadow:0 1px 6px rgba(0,0,0,.65)}
+
+/* Footer-Logos: LinkedIn und YouTube nebeneinander in einer Zeile */
+.ft2 .lg a:last-child{grid-column:auto;max-width:none}
 </style><link rel="stylesheet" href="assets/fonts.css">
 </head><body>
 <section class="ac-hero"><canvas class="ac-bg ac-3d" data-panels='[{"url":"assets/es-glasfaser.jpg","ar":1.4085},{"url":"assets/es-qrs-pq.jpg","ar":1.9124},{"url":"assets/es-qrcms.jpg","ar":1.9845}]' aria-label="3D-Motiv: Messwandler mit Lichtleitern, Q.R.S. PQ Data und Q.R.CMS Leak-C. Ein Seitenbild anklicken, um es in die Mitte zu holen."></canvas>
