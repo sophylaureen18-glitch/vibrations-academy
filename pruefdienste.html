@@ -192,6 +192,12 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 
 /* Footer-Logos: LinkedIn und YouTube nebeneinander in einer Zeile */
 .ft2 .lg a:last-child{grid-column:auto;max-width:none}
+
+/* Prüfdienste: Industrie = gelbe Warnstreifen, Event/TV = leuchtendes On-Air-Schild */
+#pd1 .in{background-image:linear-gradient(90deg,rgba(6,10,22,.92) 0%,rgba(6,10,22,.75) 40%,rgba(6,10,22,.25) 75%,rgba(6,10,22,0)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M-7 7L7 -7M0 28L28 0M21 35L35 21' stroke='%23FFC400' stroke-opacity='.26' stroke-width='7'/%3E%3C/svg%3E");background-size:auto,28px 28px}
+#pd2 .in{background-image:radial-gradient(28% 140% at 86% 50%,rgba(255,59,59,.35),rgba(255,59,59,.08) 55%,rgba(255,59,59,0) 75%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='40' viewBox='0 0 96 40'%3E%3Crect x='6' y='6' width='84' height='28' rx='6' fill='%232A0B10' fill-opacity='.55' stroke='%23FF6B6B' stroke-opacity='.85' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23FF3B3B'/%3E%3Ctext x='56' y='25' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='700' letter-spacing='1' fill='%23FFC9C9'%3EON AIR%3C/text%3E%3C/svg%3E");background-size:auto,80px 33px;background-repeat:no-repeat;background-position:0 0,right 46px center}
+#pd2 .in .t{position:relative;z-index:1;padding-right:96px}
+@media (max-width:600px){#pd2 .in .t{padding-right:76px}#pd2 .in{background-position:0 0,right 38px center;background-size:auto,66px 27px}}
 </style><link rel="stylesheet" href="assets/fonts.css">
 </head><body>
 <section class="ac-hero"><canvas class="ac-bg ac-3d" data-panels='[{"url":"assets/pd-werkstatt.jpg","ar":1.3333},{"url":"assets/pd-testbay.jpg","ar":1.3333},{"url":"assets/pd-pruefplatz.jpg","ar":1.3333}]' aria-label="3D-Motiv: PTM-Prüfstation in der Werkstatt, Test Bay Solutions und Prüfplatz mit SAFETYTEST. Ein Seitenbild anklicken, um es in die Mitte zu holen."></canvas>
