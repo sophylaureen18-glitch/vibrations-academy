@@ -78,7 +78,7 @@ a{color:#F2F4F5;text-decoration:none}
 .va-legal a{color:#C9D0D6}
 
 /* Scharfes Logo auf der Schulter (nur im Ruhe-Loop, dort steht die Schulter still) */
-.va-patch{position:absolute;z-index:1;left:0;top:0;width:0;height:auto;pointer-events:none;opacity:0;transition:opacity 1.2s ease;filter:blur(.3px)}
+.va-patch{position:absolute;z-index:1;left:0;top:0;width:0;height:auto;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .va-patch.on{opacity:1}
 .va-leaving .va-patch{opacity:0;transition:opacity .3s}
 
@@ -164,7 +164,7 @@ a{color:#F2F4F5;text-decoration:none}
   <video id="loop" class="va-media" data-src="assets/hero-loop.mp4" poster="assets/hero-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <video id="intro" class="va-media" data-src="assets/hero-intro.mp4" poster="assets/hero-intro.jpg" muted playsinline preload="none" aria-label="Animierte Illustration: Cyborg-Frau im Wasser hebt die Hand, ein blauer Schmetterling landet darauf"></video>
   <video id="fly" class="va-media" muted playsinline preload="none" aria-hidden="true"></video>
-  <img class="va-patch" src="assets/hero-shoulder.png" alt="" aria-hidden="true">
+  <img class="va-patch" src="assets/hero-shoulder-w.png" alt="" aria-hidden="true">
 
   <header class="va-head">
     <a class="va-brand" href="index.html">
@@ -546,17 +546,17 @@ a{color:#F2F4F5;text-decoration:none}
 })();
 </script>
 <script>
-/* Schulter-Logo: scharfes VA innerhalb des Video-Rings (Videomaße 1344×768, Ring-Mitte 503/376, Innenfläche 44 px) */
+/* Schulter-Logo: Ausschnitt aus dem Loop-Bild (ab 471/344, 64×64 Video-Pixel), Pulswelle und Ring scharf nachgezeichnet */
 (function(){
   var im=document.querySelector('.va-patch'), loop=document.getElementById('loop'), intro=document.getElementById('intro'), st=document.querySelector('.va-stage');
   if(!im||!loop) return;
-  var VW=1344, VH=768, CX=503, CY=376.5, IMG=44;
+  var VW=1344, VH=768, X0=471, Y0=344, IMG=64;
   function place(){
     var W=st.clientWidth, H=st.clientHeight, k=Math.max(W/VW,H/VH), dw=VW*k, dh=VH*k;
     var pos=(loop.style.objectPosition||'34% 45%').split(' '), px=parseFloat(pos[0])/100, py=parseFloat(pos[1]||'45')/100;
     var ox=(W-dw)*px, oy=(H-dh)*py, sz=IMG*k;
     im.style.width=im.style.height=sz+'px';
-    im.style.left=(ox+CX*k-sz/2)+'px'; im.style.top=(oy+CY*k-sz/2)+'px';
+    im.style.left=(ox+X0*k)+'px'; im.style.top=(oy+Y0*k)+'px';
   }
   function on(){ place(); im.classList.add('on'); }
   loop.addEventListener('playing',function(){ setTimeout(on,350); });
