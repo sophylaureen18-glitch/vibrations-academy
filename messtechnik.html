@@ -221,6 +221,25 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 .ft2 .lg a:nth-child(4){background:repeating-linear-gradient(135deg,rgba(24,119,242,.14) 0 6px,rgba(24,119,242,0) 6px 14px),linear-gradient(135deg,#FFFFFF,#EEF4FF)}
 .ft2 .lg a:nth-child(5){background:repeating-linear-gradient(135deg,rgba(10,102,194,.14) 0 6px,rgba(10,102,194,0) 6px 14px),linear-gradient(135deg,#FFFFFF,#EEF5FB)}
 .ft2 .lg a:nth-child(6){background:repeating-linear-gradient(135deg,rgba(255,0,0,.14) 0 6px,rgba(255,0,0,0) 6px 14px),linear-gradient(135deg,#FFFFFF,#FFF1F1)}
+
+/* Messtechnik (wie Fashion): Feierabend-Verlauf (Nachtblau -> warmes Orange) mit durchsichtigen Pfoten + tippender Husky (GIF) */
+.wip{padding-right:230px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23FFFFFF' fill-opacity='.085' transform='rotate(-18 32 32)'%3E%3Cellipse cx='18' cy='24' rx='7' ry='6'/%3E%3Ccircle cx='10' cy='15' r='2.8'/%3E%3Ccircle cx='16' cy='11' r='2.8'/%3E%3Ccircle cx='23' cy='11' r='2.8'/%3E%3Ccircle cx='28' cy='16' r='2.8'/%3E%3Cellipse cx='46' cy='52' rx='6' ry='5'/%3E%3Ccircle cx='39' cy='44' r='2.4'/%3E%3Ccircle cx='45' cy='41' r='2.4'/%3E%3Ccircle cx='51' cy='42' r='2.4'/%3E%3Ccircle cx='55' cy='47' r='2.4'/%3E%3C/g%3E%3C/svg%3E") padding-box,radial-gradient(55% 90% at 90% 70%,rgba(255,190,110,.22),rgba(255,190,110,0) 70%) padding-box,linear-gradient(135deg,#16213B 0%,#252B48 40%,#5A3A33 78%,#9A5629 100%) padding-box,linear-gradient(135deg,rgba(142,177,255,.6),rgba(244,184,96,.7),rgba(217,75,61,.6)) border-box}
+.wip .wip-cat{position:absolute;z-index:1;right:14px;top:50%;width:210px;height:auto;transform:translateY(-50%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+@media (max-width:1180px){.wip{padding-right:170px}.wip .wip-cat{width:160px;right:8px}}
+@media (max-width:620px){.wip{padding-right:30px;padding-top:150px}.wip .wip-cat{top:6px;right:50%;width:160px;transform:translateX(50%)}}
+
+/* Messtechnik (wie Fashion): leuchtende Pfotenspur läuft um den Kasten */
+.wip .wip-paws{position:absolute;z-index:3;left:-14px;top:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none}
+
+.wip>*{position:relative;z-index:1}
+.wip{position:relative}
+.wip .wt{line-height:1.15}
+
+/* Messtechnik: Link-Kacheln mit Bereichsmustern (PTM = Kabel, Power Quality = Oberwellen, Fortbildung = Stufen) */
+.rel .rl:nth-child(1){background:linear-gradient(90deg,rgba(6,10,22,.8) 0%,rgba(6,10,22,.35) 45%,rgba(6,10,22,0) 70%) padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 78' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M120 80C160 20 210 70 240 30S290 10 302 18' stroke='%23FF3B3B' stroke-opacity='.5' stroke-width='4'/%3E%3Cpath d='M100 80C150 40 200 82 250 45S290 40 302 44' stroke='%233D7BFF' stroke-opacity='.55' stroke-width='4'/%3E%3Cpath d='M145 80C180 55 220 76 260 60S290 58 302 60' stroke='%23FFB000' stroke-opacity='.45' stroke-width='4'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Ccircle cx='240' cy='30' r='2'/%3E%3Ccircle cx='250' cy='45' r='2'/%3E%3Ccircle cx='260' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat padding-box,radial-gradient(60% 120% at 80% 100%,rgba(61,123,255,.18),rgba(0,0,0,0) 70%) padding-box,linear-gradient(rgba(6,10,22,.86),rgba(6,10,22,.86)) padding-box,linear-gradient(135deg,rgba(0,229,255,.7),rgba(138,92,255,.7),rgba(255,61,203,.6)) border-box}
+.rel .rl:nth-child(2){background:linear-gradient(90deg,rgba(6,10,22,.8) 0%,rgba(6,10,22,.35) 45%,rgba(6,10,22,0) 70%) padding-box,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 78' preserveAspectRatio='none'%3E%3Cg fill='none'%3E%3Cpath d='M0 40C40 5 60 5 100 40S160 75 200 40 260 5 300 40' stroke='%2300E5FF' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M0 40C20 25 30 25 50 40S80 55 100 40 130 25 150 40 180 55 200 40 230 25 250 40 280 55 300 40' stroke='%23FF3DCB' stroke-opacity='.4' stroke-width='1.5'/%3E%3Cpath d='M0 40C13 32 20 32 33 40S53 48 66 40 86 32 100 40 120 48 133 40 153 32 166 40 186 48 200 40 220 32 233 40 253 48 266 40 286 32 300 40' stroke='%23FFB000' stroke-opacity='.38' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat padding-box,radial-gradient(70% 120% at 85% 100%,rgba(255,61,203,.12),rgba(0,0,0,0) 70%) padding-box,linear-gradient(rgba(6,10,22,.86),rgba(6,10,22,.86)) padding-box,linear-gradient(135deg,rgba(0,229,255,.7),rgba(138,92,255,.7),rgba(255,61,203,.6)) border-box}
+.rel .rl:nth-child(3){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='84' viewBox='0 0 150 84'%3E%3Cg fill='%238A5CFF'%3E%3Crect x='0' y='62' width='34' height='22' fill-opacity='.20'/%3E%3Crect x='38' y='46' width='34' height='38' fill-opacity='.27'/%3E%3Crect x='76' y='30' width='34' height='54' fill-opacity='.34'/%3E%3Crect x='114' y='12' width='36' height='72' fill-opacity='.42'/%3E%3C/g%3E%3Cg fill='%23C9B6FF' fill-opacity='.75'%3E%3Crect x='0' y='62' width='34' height='2'/%3E%3Crect x='38' y='46' width='34' height='2'/%3E%3Crect x='76' y='30' width='34' height='2'/%3E%3Crect x='114' y='12' width='36' height='2'/%3E%3C/g%3E%3C/svg%3E") right 52px bottom 0/auto 80% no-repeat padding-box,radial-gradient(50% 120% at 85% 100%,rgba(138,92,255,.22),rgba(0,0,0,0) 70%) padding-box,linear-gradient(rgba(6,10,22,.86),rgba(6,10,22,.86)) padding-box,linear-gradient(135deg,rgba(0,229,255,.7),rgba(138,92,255,.7),rgba(255,61,203,.6)) border-box}
+.rel .rl span{text-shadow:0 1px 6px rgba(0,0,0,.7)}
 </style><link rel="stylesheet" href="assets/fonts.css">
 </head><body>
 <section class="ac-hero"><canvas class="ac-bg ac-3d" data-panels='[{"url":"assets/gw-pruefung.jpg","ar":1.5004},{"url":"assets/gw-messung.jpg","ar":1.8515},{"url":"assets/es-messtechnik.jpg","ar":1.3333}]' aria-label="3D-Motiv: Prüfung am Schaltschrank, Messkurven einer Netzanalyse und Prüfgerät SAFETYTEST mit Laptop. Ein Seitenbild anklicken, um es in die Mitte zu holen."></canvas>
@@ -254,7 +273,7 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 </section>
 <section class="va-below"><canvas id="va-circuit" aria-hidden="true"></canvas>
  <div class="sec" id="inhalt"><h2>Mess- und Prüftechnik</h2>
-  <div class="gb wip"><p class="wt">In Bearbeitung</p><p>Die Inhalte zu dieser Seite werden gerade erstellt. Bei Fragen zu unserer Mess- und Prüftechnik sind wir gern persönlich für Sie da:</p>
+  <div class="gb wip"><canvas class="wip-paws" aria-hidden="true"></canvas><img class="wip-cat" src="assets/fashion-husky.gif" width="360" height="360" alt="Husky tippt am Computer"><p class="wt">In Bearbeitung</p><p>Die Inhalte zu dieser Seite werden gerade erstellt. Bei Fragen zu unserer Mess- und Prüftechnik sind wir gern persönlich für Sie da:</p>
    <p class="wc"><a href="mailto:uhotz@vibrationsacademy.com">uhotz@vibrationsacademy.com</a><a href="tel:+498990900614">+49 89 90 90 06 14</a></p></div>
   <p class="kk" style="margin-top:34px">Das könnte Sie auch interessieren</p>
   <div class="rel"><a class="gb rl" href="ptm.html"><span>PTM Prüfstationen</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#8EB1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="gb rl" href="pq.html"><span>Power Quality</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#8EB1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="gb rl" href="fortbildung.html"><span>Fortbildung-Übersicht</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#8EB1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
@@ -388,4 +407,35 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 })();
 </script><script type="module" src="assets/academy-3d.js"></script>
 <script src="assets/i18n.js"></script>
+<script>
+/* Pfotenspur: leuchtende Pfotenabdrücke laufen abwechselnd links/rechts um den Rand und verblassen */
+(function(){
+  var c=document.querySelector('.wip-paws'); if(!c) return;
+  var box=c.parentNode, g=c.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=true, W=0, H=0, D=1, PAD=14, R=18;
+  function size(){ D=Math.min(devicePixelRatio||1,2); W=c.clientWidth; H=c.clientHeight; c.width=Math.round(W*D); c.height=Math.round(H*D); }
+  function at(t){ var w=W-2*PAD, h=H-2*PAD, r=R, L=2*(w+h)-8*r+2*Math.PI*r, d=((t%1)+1)%1*L;
+    var S=[['l',w-2*r,r,0,1,0],['a',Math.PI*r/2,w-r,r,-Math.PI/2],['l',h-2*r,w,r,0,1],['a',Math.PI*r/2,w-r,h-r,0],['l',w-2*r,w-r,h,-1,0],['a',Math.PI*r/2,r,h-r,Math.PI/2],['l',h-2*r,0,h-r,0,-1],['a',Math.PI*r/2,r,r,Math.PI]];
+    for(var i=0;i<S.length;i++){ var s=S[i]; if(d<=s[1]){ if(s[0]==='l') return [PAD+s[2]+s[4]*d,PAD+s[3]+s[5]*d,Math.atan2(s[5],s[4])]; var a=s[4]+d/r; return [PAD+s[2]+Math.cos(a)*r,PAD+s[3]+Math.sin(a)*r,a+Math.PI/2]; } d-=s[1]; }
+    return [PAD+r,PAD,0]; }
+  function paw(x,y,ang,a,sc){ g.save(); g.translate(x,y); g.rotate(ang+Math.PI/2); g.scale(sc,sc);
+    g.shadowColor='rgba(255,170,70,'+a+')'; g.shadowBlur=10; g.fillStyle='rgba(255,214,150,'+a+')';
+    g.beginPath(); g.ellipse(0,2,4.2,3.4,0,0,7); g.fill();
+    [[-4.2,-2.6],[-1.5,-4.8],[1.5,-4.8],[4.2,-2.6]].forEach(function(o){ g.beginPath(); g.arc(o[0],o[1],1.6,0,7); g.fill(); });
+    g.restore(); }
+  var N=16, STEP=.016, SPEED=.06, last=0;
+  function frame(now){
+    if(!still) requestAnimationFrame(frame);
+    if(!vis || now-last<30) return; last=now;
+    g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H);
+    var head=still?0.08:(now/1000*SPEED)%1, sc=W<500?.85:1;
+    for(var i=0;i<N;i++){ var q=at(head-i*STEP), side=(i%2?1:-1)*5;
+      var x=q[0]+Math.cos(q[2]-Math.PI/2)*side, y=q[1]+Math.sin(q[2]-Math.PI/2)*side;
+      paw(x,y,q[2],Math.pow(1-i/N,1.4)*.95,sc); }
+  }
+  size(); addEventListener('resize',function(){ size(); if(still) frame(0); });
+  if(window.ResizeObserver) new ResizeObserver(size).observe(box);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(box);
+  requestAnimationFrame(frame);
+})();
+</script>
 </body></html>
