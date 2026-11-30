@@ -163,6 +163,9 @@ a{color:#F2F4F5;text-decoration:none}
 
 /* Footer-Logos: LinkedIn und YouTube nebeneinander in einer Zeile */
 .ft2 .lg a:last-child{grid-column:auto;max-width:none}
+
+/* Film | Event | Medien: gleicher Hintergrund wie der Kasten Elektrische Sicherheit (Leiterbahnen + rote Glut) */
+.va-card-film .in{background-image:linear-gradient(180deg,rgba(7,10,20,.55),rgba(7,10,20,.25) 45%,rgba(7,10,20,.05)),radial-gradient(115% 90% at 100% 100%,rgba(255,52,32,.40),rgba(150,16,26,.20) 42%,rgba(0,0,0,0) 72%),radial-gradient(60% 55% at 0% 0%,rgba(61,123,255,.16),rgba(0,0,0,0) 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 44H22L30 36H52V0' stroke='%235B86FF' stroke-opacity='.26'/%3E%3Cpath d='M44 88V64L54 54H88' stroke='%235B86FF' stroke-opacity='.22'/%3E%3Cpath d='M0 76H14L20 70' stroke='%23FF4A3A' stroke-opacity='.28'/%3E%3Cpath d='M66 0V18L74 26H88' stroke='%23FF4A3A' stroke-opacity='.24'/%3E%3C/g%3E%3Cg fill='%2300D4FF' fill-opacity='.45'%3E%3Ccircle cx='52' cy='36' r='1.8'/%3E%3Ccircle cx='22' cy='44' r='1.8'/%3E%3Ccircle cx='54' cy='54' r='1.8'/%3E%3C/g%3E%3Cg fill='%23FF5A3A' fill-opacity='.5'%3E%3Ccircle cx='20' cy='70' r='1.6'/%3E%3Ccircle cx='74' cy='26' r='1.6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,rgba(8,12,28,.55),rgba(14,8,18,.65));background-size:auto,auto,auto,88px 88px,auto}
 </style>
 <link rel="stylesheet" href="assets/fonts.css">
 </head>
@@ -242,7 +245,7 @@ a{color:#F2F4F5;text-decoration:none}
         <a href="gewerbe.html#ind_fortb">Fortbildungen<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#8EB1FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </article>
-    <article class="va-card">
+    <article class="va-card va-card-film">
       <canvas class="va-spark" aria-hidden="true"></canvas>
       <img src="assets/event.jpg" alt="Bühne mit Lichtshow bei einer Veranstaltung" loading="lazy">
       <div class="in"><h3>Film | Event | Medien</h3>
