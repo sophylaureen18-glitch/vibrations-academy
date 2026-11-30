@@ -78,7 +78,7 @@ a{color:#F2F4F5;text-decoration:none}
 .va-legal a{color:#C9D0D6}
 
 /* Scharfes Logo auf der Schulter (nur im Ruhe-Loop, dort steht die Schulter still) */
-.va-patch{position:absolute;z-index:1;left:0;top:0;width:0;height:auto;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.va-patch{position:absolute;z-index:1;left:0;top:0;width:0;height:auto;pointer-events:none;opacity:0;transition:opacity .45s ease}
 .va-patch.on{opacity:1}
 .va-leaving .va-patch{opacity:0;transition:opacity .3s}
 
@@ -559,8 +559,11 @@ a{color:#F2F4F5;text-decoration:none}
     im.style.left=(ox+X0*k)+'px'; im.style.top=(oy+Y0*k)+'px';
   }
   function on(){ place(); im.classList.add('on'); }
-  loop.addEventListener('playing',function(){ setTimeout(on,350); });
-  intro.addEventListener('play',function(){ im.classList.remove('on'); });
+  /* schon in der letzten halben Sekunde des Intros einblenden (Schulter steht dann fast an der Loop-Position) -> kein dunkler Zwischenmoment */
+  intro.addEventListener('timeupdate',function(){ if(intro.duration && intro.currentTime>intro.duration-0.5) on(); });
+  intro.addEventListener('ended',on);
+  loop.addEventListener('playing',on);
+  intro.addEventListener('play',function(){ if(!intro.duration || intro.currentTime<intro.duration-0.5) im.classList.remove('on'); });
   addEventListener('resize',function(){ requestAnimationFrame(place); });
   window.addEventListener('pageshow',function(e){ if(e.persisted&&!loop.paused) on(); });
   place();
