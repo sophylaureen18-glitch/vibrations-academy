@@ -77,6 +77,28 @@ a{color:#F2F4F5;text-decoration:none}
 .va-legal{position:absolute;right:28px;bottom:16px;display:flex;gap:18px;font-size:12px;z-index:5}
 .va-legal a{color:#C9D0D6}
 
+/* Startseite: Schriftzug "Vibrations" mit Logo und animiertem Herzschlag-Strich.
+   Position und Größe setzt das Skript am Seitenende (freie Fläche zwischen Menü und Sicherheits-Kasten). */
+.va-title{position:absolute;z-index:4;left:0;top:0;width:40em;font-size:16px;visibility:hidden;pointer-events:none;color:#fff;font-family:Inter,system-ui,sans-serif}
+.va-title::before{content:"";position:absolute;inset:-14% -8%;z-index:-1;background:radial-gradient(closest-side,rgba(4,6,14,.55),rgba(4,6,14,0))}
+.va-title.on{visibility:visible;animation:va-tin 1.1s .2s ease-out both}
+@keyframes va-tin{from{opacity:0;transform:translateY(.8em)}to{opacity:1;transform:none}}
+.va-t-top{display:flex;align-items:flex-end;margin:0}
+.va-t-name{font-weight:600;font-size:5.8em;line-height:.95;letter-spacing:-.01em;background:linear-gradient(180deg,#FFFFFF 0%,#F2F4F7 55%,#C9D2DE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 .3em rgba(255,255,255,.2))}
+.va-t-logo{flex:none;width:9.4em;height:auto;margin:0 0 -2.6em auto;transform:translateY(-8%);filter:drop-shadow(0 0 10px rgba(255,40,40,.85)) drop-shadow(0 0 26px rgba(255,30,30,.45));animation:va-glow 3.2s ease-in-out infinite}
+@keyframes va-glow{50%{filter:drop-shadow(0 0 14px rgba(255,60,40,1)) drop-shadow(0 0 34px rgba(255,30,30,.6))}}
+.va-t-pulse{display:block;width:100%;height:3.6em;margin:-1.1em 0 .8em;overflow:visible}
+.va-t-pulse path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.va-t-pulse .b{stroke:url(#va-pg);stroke-width:2;filter:drop-shadow(0 0 4px rgba(255,40,40,.9))}
+.va-t-pulse .r{stroke:#FFF3EC;stroke-width:3.2;stroke-dasharray:110 1000;stroke-dashoffset:1110;filter:drop-shadow(0 0 5px #FF3030) drop-shadow(0 0 12px #FF2020);animation:va-run 2.8s linear infinite}
+@keyframes va-run{to{stroke-dashoffset:0}}
+.va-t-sub{margin:0 0 .9em;font-weight:500;font-size:1.95em;line-height:1.15;white-space:nowrap;color:#EEF2F7;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.va-t-sub b{color:#FF3B3B;font-weight:600}
+.va-t-tag{margin:0;text-align:center;font-weight:500;font-size:1.05em;letter-spacing:.38em;text-transform:uppercase;color:#DCE3EC;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.va-t-tag i{font-style:normal;color:#FF3B3B;margin:0 1.1em 0 .7em;font-weight:600}
+.va-leaving .va-title{opacity:0;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.va-title.on,.va-t-logo{animation:none}.va-t-pulse .r{animation:none;opacity:0}}
+
 /* Handy, Tablet, kleine Laptops: Menüpunkte als Liste rechts, Menüknopf links */
 @media (max-width:1300px){
   .va-head{padding:14px 16px;gap:12px;align-items:flex-start}
@@ -156,6 +178,17 @@ a{color:#F2F4F5;text-decoration:none}
       </div>
     </div>
   </header>
+
+  <div class="va-title">
+    <p class="va-t-top"><span class="va-t-name">Vibrations</span><img class="va-t-logo" src="assets/logo.png" alt=""></p>
+    <svg class="va-t-pulse" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="va-pg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#FF2A2A" stop-opacity="0"/><stop offset=".12" stop-color="#FF2A2A"/><stop offset=".88" stop-color="#FF2A2A"/><stop offset="1" stop-color="#FF2A2A" stop-opacity="0"/></linearGradient></defs>
+      <path class="b" d="M0 40H640L652 40L660 30L668 46L680 4L694 56L704 32L712 40H1000"/>
+      <path class="r" pathLength="1000" d="M0 40H640L652 40L660 30L668 46L680 4L694 56L704 32L712 40H1000"/>
+    </svg>
+    <p class="va-t-sub">German Electronic Solutions <b>&amp;</b> Academy</p>
+    <p class="va-t-tag">Wissen<i>|</i>Praxis<i>|</i>Zukunft</p>
+  </div>
 
   <section class="va-safety" aria-labelledby="va-safety-h">
     <canvas class="va-spark" aria-hidden="true"></canvas>
@@ -440,6 +473,33 @@ a{color:#F2F4F5;text-decoration:none}
     })(0);
   }
 
+})();
+</script>
+<script>
+/* Schriftzug "Vibrations": in die größte freie Fläche setzen und passend skalieren */
+(function(){
+  var t=document.querySelector('.va-title'); if(!t) return;
+  var st=document.querySelector('.va-stage'), nav=document.querySelector('.va-navwrap'), box=document.querySelector('.va-safety'), brand=document.querySelector('.va-brand'), tools=document.querySelector('.va-tools');
+  function fit(){
+    t.style.fontSize='16px';
+    var W=t.offsetWidth/16, H=t.offsetHeight/16, S=st.getBoundingClientRect(), vw=S.width;
+    var n=nav.getBoundingClientRect(), b=box.getBoundingClientRect(), br=brand.getBoundingClientRect(), tl=tools.getBoundingClientRect();
+    var vert=n.height>120, c=[];
+    /* A: rechte Spalte unter dem Menü, über dem Kasten */
+    c.push({x0:vw>900?vw*.55:16, x1:b.right-S.left, y0:n.bottom-S.top+(vert?22:40), y1:b.top-S.top-22});
+    /* B: links neben dem senkrechten Menü */
+    if(vert) c.push({x0:Math.max(br.right,tl.right,vw*.42)-S.left+20, x1:n.left-S.left-26, y0:74, y1:b.top-S.top-22});
+    var best=null;
+    c.forEach(function(r){ var fs=Math.min((r.x1-r.x0)/W,(r.y1-r.y0)/H,17); if(!best||fs>best.fs) best={fs:fs,r:r}; });
+    var fs=Math.max(best.fs,6.5);
+    t.style.fontSize=fs.toFixed(2)+'px';
+    t.style.left=(best.r.x1-W*fs)+'px';
+    t.style.top=best.r.y0+'px';
+    t.classList.add('on');
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+  var raf=0; addEventListener('resize',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(fit); });
 })();
 </script>
 <script src="assets/i18n.js"></script>
