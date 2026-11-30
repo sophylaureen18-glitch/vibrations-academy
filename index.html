@@ -77,6 +77,13 @@ a{color:#F2F4F5;text-decoration:none}
 .va-legal{position:absolute;right:28px;bottom:16px;display:flex;gap:18px;font-size:12px;z-index:5}
 .va-legal a{color:#C9D0D6}
 
+/* Scharfes Logo auf der Schulter (nur im Ruhe-Loop, dort steht die Schulter still) */
+.va-patch{position:absolute;z-index:1;left:0;top:0;width:0;height:auto;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .9s ease;
+  background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),radial-gradient(circle closest-side,#D5D9DC 0,#B9BFC4 70%,#9AA1A7 84%,rgba(0,0,0,0) 87%);
+  filter:drop-shadow(0 0 3px rgba(255,40,40,.5)) saturate(.9) brightness(.93) blur(.25px)}
+.va-patch.on{opacity:1}
+.va-leaving .va-patch{opacity:0;transition:opacity .3s}
+
 /* Startseite: Schriftzug "Vibrations" mit Logo und Herzschlag-Linie (EKG läuft durch, nicht dauerhaft sichtbar).
    Alle Maße in em; Position und Größe setzt das Skript am Seitenende (freie Fläche zwischen Menü und Sicherheits-Kasten). */
 .va-title{position:absolute;z-index:4;left:0;top:0;width:40em;height:19.6em;font-size:16px;visibility:hidden;pointer-events:none;color:#fff;font-family:Inter,system-ui,sans-serif}
@@ -159,6 +166,7 @@ a{color:#F2F4F5;text-decoration:none}
   <video id="loop" class="va-media" data-src="assets/hero-loop.mp4" poster="assets/hero-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <video id="intro" class="va-media" data-src="assets/hero-intro.mp4" poster="assets/hero-intro.jpg" muted playsinline preload="none" aria-label="Animierte Illustration: Cyborg-Frau im Wasser hebt die Hand, ein blauer Schmetterling landet darauf"></video>
   <video id="fly" class="va-media" muted playsinline preload="none" aria-hidden="true"></video>
+  <img class="va-patch" src="assets/hero-logo.png" alt="" aria-hidden="true">
 
   <header class="va-head">
     <a class="va-brand" href="index.html">
@@ -537,6 +545,27 @@ a{color:#F2F4F5;text-decoration:none}
   if(still){ var draw0=function(){ size(); draw(42,1e9,1); }; draw0(); addEventListener('resize',draw0); document.addEventListener('va-title-fit',draw0); return; }
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(cv);
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* Schulter-Logo: liegt passgenau über dem unscharfen Logo im Loop-Video (Videomaße 1344×768, Ring-Mitte 503/376) */
+(function(){
+  var im=document.querySelector('.va-patch'), loop=document.getElementById('loop'), intro=document.getElementById('intro'), st=document.querySelector('.va-stage');
+  if(!im||!loop) return;
+  var VW=1344, VH=768, CX=503, CY=376.5, RING=53, IMG=RING/0.89;
+  function place(){
+    var W=st.clientWidth, H=st.clientHeight, k=Math.max(W/VW,H/VH), dw=VW*k, dh=VH*k;
+    var pos=(loop.style.objectPosition||'34% 45%').split(' '), px=parseFloat(pos[0])/100, py=parseFloat(pos[1]||'45')/100;
+    var ox=(W-dw)*px, oy=(H-dh)*py, sz=IMG*k;
+    im.style.width=sz+'px'; im.style.height=(sz*1.04)+'px';
+    im.style.left=(ox+CX*k-sz/2)+'px'; im.style.top=(oy+CY*k-sz*1.04/2)+'px';
+  }
+  function on(){ place(); im.classList.add('on'); }
+  loop.addEventListener('playing',function(){ setTimeout(on,350); });
+  intro.addEventListener('play',function(){ im.classList.remove('on'); });
+  addEventListener('resize',function(){ requestAnimationFrame(place); });
+  window.addEventListener('pageshow',function(e){ if(e.persisted&&!loop.paused) on(); });
+  place();
 })();
 </script>
 <script src="assets/i18n.js"></script>
