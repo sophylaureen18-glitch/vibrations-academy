@@ -2,6 +2,7 @@
    Übersetzt alle Texte, deren deutscher Wortlaut unten steht. Neue Texte einfach in D ergänzen. */
 (function(){
   var D={
+    'Abbildungen sind Design-Entwürfe. Das endgültige Produkt kann in Schnitt und Farbe abweichen. Die Anfrage ist unverbindlich – wir melden uns mit Preisen und Lieferzeit. Eine Maßtabelle folgt, sobald der Produktionspartner feststeht.':'Images are design drafts. The final product may differ in cut and colour. The enquiry is non-binding – we will get back to you with prices and delivery time. A size chart will follow once the production partner has been chosen.',
     'Für die Pause im Prüffeld':'For the break in the test bay',
     'Tasse „Caution“':'Mug “Caution”',
     'Edelstahl-Optik mit Logo':'Stainless look with logo',

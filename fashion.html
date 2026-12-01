@@ -272,6 +272,49 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 @media (max-width:1000px){.mc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.mc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mc-img{height:130px}.mc-img img{max-height:115px}.mc-hero{padding:6px}}
 @media (max-width:400px){.mc-card h3{font-size:18px}.mc-btn{padding:7px 12px}}
+
+/* Merch-Shop: Groesse, Menge, Anfrage-Korb */
+.mc-opt{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.mc-sz{display:flex;flex-wrap:wrap;gap:6px}
+.mc-sz button{min-width:38px;height:32px;padding:0 8px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#E6ECF4;font:600 13px Inter,sans-serif;cursor:pointer;transition:all .15s}
+.mc-sz button:hover{border-color:#FACC15}
+.mc-sz button[aria-pressed="true"]{background:#FACC15;border-color:#FACC15;color:#111}
+.mc-one{font-size:13px;color:#8C97A8}
+.mc-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-qty{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden}
+.mc-qty button{width:32px;height:34px;border:0;background:none;color:#fff;font-size:18px;cursor:pointer}
+.mc-qty button:hover{background:rgba(255,255,255,.08)}
+.mc-qty span{min-width:26px;text-align:center;font-weight:600;color:#fff}
+.mc-add{border:0;cursor:pointer;font-family:inherit}
+.mc-add.ok{background:#39FF88}
+.mc-err{font-size:12.5px;color:#FF8080;min-height:0}
+.mc-card .mc-btn.mc-fallback{display:none}
+.mc-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;border:2px solid #FACC15;background:#111;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
+.mc-fab:hover{transform:translateY(-2px)}
+.mc-fab[hidden]{display:none}
+.mc-fab b{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#FACC15;color:#111;font-size:13px}
+.mc-fab.bump{animation:mcbump .4s}
+@keyframes mcbump{50%{transform:scale(1.12)}}
+.mc-dlg{position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-end;background:rgba(0,0,0,.55)}
+.mc-dlg[hidden]{display:none}
+.mc-pan{width:min(440px,100%);height:100%;overflow:auto;background:#0d0e13;border-left:2px solid #FACC15;padding:22px 22px 28px;box-shadow:-10px 0 40px rgba(0,0,0,.6)}
+.mc-pan h3{margin:0 0 4px;font-family:'Barlow Condensed',sans-serif;font-size:28px;color:#fff}
+.mc-pan .sub{margin:0 0 16px;font-size:13.5px;color:#8C97A8}
+.mc-x{float:right;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:none;color:#fff;font-size:20px;cursor:pointer}
+.mc-li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mc-li img{width:52px;height:52px;object-fit:contain}
+.mc-li .n{flex:1;font-size:14.5px;color:#fff;line-height:1.35}.mc-li .n small{display:block;color:#8C97A8;font-size:12.5px}
+.mc-li .rm{border:0;background:none;color:#FF8080;font-size:13px;cursor:pointer;text-decoration:underline}
+.mc-empty{padding:18px 0;color:#8C97A8}
+.mc-form{display:grid;gap:10px;margin-top:18px}
+.mc-form label{display:grid;gap:4px;font-size:13px;color:#AFBACA}
+.mc-form input,.mc-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font:15px Inter,sans-serif}
+.mc-form input:focus,.mc-form textarea:focus{outline:2px solid #FACC15;outline-offset:1px}
+.mc-send{margin-top:6px;padding:13px 18px;border:0;border-radius:999px;background:#FACC15;color:#111;font:700 15px Inter,sans-serif;cursor:pointer}
+.mc-send:disabled{opacity:.45;cursor:not-allowed}
+.mc-clear{border:0;background:none;color:#8C97A8;font-size:13px;cursor:pointer;text-decoration:underline;justify-self:start}
+.mc-hint{font-size:12.5px;color:#8C97A8;line-height:1.5}
+@media (max-width:760px){.mc-sz button{min-width:34px;height:30px;font-size:12px}.mc-fab{right:12px;bottom:12px;padding:10px 14px}}
 </style><link rel="stylesheet" href="assets/fonts.css">
 </head><body>
 <section class="ac-hero"><canvas class="ac-bg ac-3d" data-panels='[{"url":"assets/fa-collage.jpg","ar":1.3333},{"url":"assets/fa-brille.jpg","ar":1.5004},{"url":"assets/fa-portrait.jpg","ar":1.5004}]' aria-label="3D-Motiv: Models in Vibrations-Hoodies und -Shirts vor Generatoren. Ein Seitenbild anklicken, um es in die Mitte zu holen."></canvas>
@@ -309,8 +352,8 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
   <p class="kk">Lady Power · Merch Collection</p>
   <p class="lead">Elektrosicherheit zum Anziehen: Unsere Kollektion in Schwarz, Gelb und Rot – mit Vibrations-Logo und dem Warnschild, das jede Elektrofachkraft kennt. Die Teile sind in Vorbereitung; Größen, Farben und Preise erhalten Sie auf Anfrage.</p>
   <figure class="mc-hero"><img src="assets/merch/lady-power-collection.webp?v=2" width="1536" height="1024" alt="Vibrations Academy Lady Power Merch Collection: Hoodies, Shirts, Jacke, Cap, Beanie, Tasche, Flasche und Tasse in Schwarz, Gelb und Rot"></figure>
-  <div class="mc-grid"><article class="mc-card"><div class="mc-img"><img src="assets/merch/zip-hoodie.webp?v=2" alt="Zip-Hoodie" loading="lazy"></div><h3>Zip-Hoodie</h3><p>Mit Logo auf der Brust und roten Akzenten</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Zip-Hoodie&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Zip-Hoodie.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/hoodie-lady-power.webp?v=2" alt="Hoodie „Lady Power“" loading="lazy"></div><h3>Hoodie „Lady Power“</h3><p>Rückendruck mit Warnschild</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Hoodie%20%E2%80%9ELady%20Power%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Hoodie%20%E2%80%9ELady%20Power%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/damen-shirt.webp?v=2" alt="Damen-Shirt" loading="lazy"></div><h3>Damen-Shirt</h3><p>V-Ausschnitt mit Warnschild</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Damen-Shirt&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Damen-Shirt.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/t-shirt.webp?v=2" alt="T-Shirt „Caution“" loading="lazy"></div><h3>T-Shirt „Caution“</h3><p>Klassischer Schnitt mit Warnschild</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20T-Shirt%20%E2%80%9ECaution%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20T-Shirt%20%E2%80%9ECaution%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/longsleeve.webp?v=2" alt="Longsleeve" loading="lazy"></div><h3>Longsleeve</h3><p>Warnstreifen an den Ärmeln</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Longsleeve&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Longsleeve.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/polo.webp?v=2" alt="Poloshirt" loading="lazy"></div><h3>Poloshirt</h3><p>Mit roten Kontrastkanten</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Poloshirt&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Poloshirt.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/softshell.webp?v=2" alt="Softshelljacke" loading="lazy"></div><h3>Softshelljacke</h3><p>Für Einsätze bei jedem Wetter</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Softshelljacke&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Softshelljacke.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/cap.webp?v=2" alt="Cap" loading="lazy"></div><h3>Cap</h3><p>Mit Warnstreifen am Schirm</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Cap&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Cap.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/beanie.webp?v=2" alt="Beanie „Lady Power“" loading="lazy"></div><h3>Beanie „Lady Power“</h3><p>Warm durch die Wintersaison</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Beanie%20%E2%80%9ELady%20Power%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Beanie%20%E2%80%9ELady%20Power%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/bauchtasche.webp?v=2" alt="Bauchtasche" loading="lazy"></div><h3>Bauchtasche</h3><p>Für Werkzeug und Kleinkram</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Bauchtasche&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Bauchtasche.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/trinkflasche.webp?v=2" alt="Trinkflasche" loading="lazy"></div><h3>Trinkflasche</h3><p>Edelstahl-Optik mit Logo</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Trinkflasche&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Trinkflasche.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card"><div class="mc-img"><img src="assets/merch/tasse.webp?v=2" alt="Tasse „Caution“" loading="lazy"></div><h3>Tasse „Caution“</h3><p>Für die Pause im Prüffeld</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Tasse%20%E2%80%9ECaution%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Tasse%20%E2%80%9ECaution%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article></div>
-  <p class="mc-note">Abbildungen sind Design-Entwürfe. Das endgültige Produkt kann in Schnitt und Farbe abweichen.</p>
+  <div class="mc-grid"><article class="mc-card" data-id="zip-hoodie" data-sizes="XS,S,M,L,XL,XXL,3XL"><div class="mc-img"><img src="assets/merch/zip-hoodie.webp?v=2" alt="Zip-Hoodie" loading="lazy"></div><h3>Zip-Hoodie</h3><p>Mit Logo auf der Brust und roten Akzenten</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Zip-Hoodie&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Zip-Hoodie.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="hoodie-lady-power" data-sizes="XS,S,M,L,XL,XXL,3XL"><div class="mc-img"><img src="assets/merch/hoodie-lady-power.webp?v=2" alt="Hoodie „Lady Power“" loading="lazy"></div><h3>Hoodie „Lady Power“</h3><p>Rückendruck mit Warnschild</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Hoodie%20%E2%80%9ELady%20Power%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Hoodie%20%E2%80%9ELady%20Power%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="damen-shirt" data-sizes="XS,S,M,L,XL,XXL"><div class="mc-img"><img src="assets/merch/damen-shirt.webp?v=2" alt="Damen-Shirt" loading="lazy"></div><h3>Damen-Shirt</h3><p>V-Ausschnitt mit Warnschild</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Damen-Shirt&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Damen-Shirt.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="t-shirt" data-sizes="XS,S,M,L,XL,XXL,3XL"><div class="mc-img"><img src="assets/merch/t-shirt.webp?v=2" alt="T-Shirt „Caution“" loading="lazy"></div><h3>T-Shirt „Caution“</h3><p>Klassischer Schnitt mit Warnschild</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20T-Shirt%20%E2%80%9ECaution%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20T-Shirt%20%E2%80%9ECaution%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="longsleeve" data-sizes="XS,S,M,L,XL,XXL,3XL"><div class="mc-img"><img src="assets/merch/longsleeve.webp?v=2" alt="Longsleeve" loading="lazy"></div><h3>Longsleeve</h3><p>Warnstreifen an den Ärmeln</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Longsleeve&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Longsleeve.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="polo" data-sizes="XS,S,M,L,XL,XXL,3XL"><div class="mc-img"><img src="assets/merch/polo.webp?v=2" alt="Poloshirt" loading="lazy"></div><h3>Poloshirt</h3><p>Mit roten Kontrastkanten</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Poloshirt&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Poloshirt.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="softshell" data-sizes="XS,S,M,L,XL,XXL,3XL"><div class="mc-img"><img src="assets/merch/softshell.webp?v=2" alt="Softshelljacke" loading="lazy"></div><h3>Softshelljacke</h3><p>Für Einsätze bei jedem Wetter</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Softshelljacke&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Softshelljacke.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="cap" data-sizes=""><div class="mc-img"><img src="assets/merch/cap.webp?v=2" alt="Cap" loading="lazy"></div><h3>Cap</h3><p>Mit Warnstreifen am Schirm</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Cap&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Cap.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="beanie" data-sizes=""><div class="mc-img"><img src="assets/merch/beanie.webp?v=2" alt="Beanie „Lady Power“" loading="lazy"></div><h3>Beanie „Lady Power“</h3><p>Warm durch die Wintersaison</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Beanie%20%E2%80%9ELady%20Power%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Beanie%20%E2%80%9ELady%20Power%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="bauchtasche" data-sizes=""><div class="mc-img"><img src="assets/merch/bauchtasche.webp?v=2" alt="Bauchtasche" loading="lazy"></div><h3>Bauchtasche</h3><p>Für Werkzeug und Kleinkram</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Bauchtasche&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Bauchtasche.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="trinkflasche" data-sizes=""><div class="mc-img"><img src="assets/merch/trinkflasche.webp?v=2" alt="Trinkflasche" loading="lazy"></div><h3>Trinkflasche</h3><p>Edelstahl-Optik mit Logo</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Trinkflasche&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Trinkflasche.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article><article class="mc-card" data-id="tasse" data-sizes=""><div class="mc-img"><img src="assets/merch/tasse.webp?v=2" alt="Tasse „Caution“" loading="lazy"></div><h3>Tasse „Caution“</h3><p>Für die Pause im Prüffeld</p><a class="mc-btn" href="mailto:uhotz@vibrationsacademy.com?subject=Merch-Anfrage%3A%20Tasse%20%E2%80%9ECaution%E2%80%9C&amp;body=Hallo%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20folgendes%20Merch-Teil%3A%20Tasse%20%E2%80%9ECaution%E2%80%9C.%0AGr%C3%B6%C3%9Fe/Menge%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe">Anfragen</a></article></div>
+  <p class="mc-note">Abbildungen sind Design-Entwürfe. Das endgültige Produkt kann in Schnitt und Farbe abweichen. Die Anfrage ist unverbindlich – wir melden uns mit Preisen und Lieferzeit. Eine Maßtabelle folgt, sobald der Produktionspartner feststeht.</p>
 </div>
   <div class="gb wip"><canvas class="wip-paws" aria-hidden="true"></canvas><img class="wip-cat" src="assets/fashion-husky.gif" width="360" height="360" alt="Husky tippt am Computer"><p class="wt">In Bearbeitung</p><p>Weitere Inhalte und Kollektionen werden gerade erstellt. Sie haben Wünsche zu Hoodies, Shirts oder Accessoires? Schreiben Sie uns oder rufen Sie an:</p>
    <p class="wc"><a href="mailto:uhotz@vibrationsacademy.com">uhotz@vibrationsacademy.com</a><a href="tel:+498990900614">+49 89 90 90 06 14</a></p></div>
@@ -445,7 +488,7 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
   var last=0; (function f(t){ requestAnimationFrame(f); if(t-last<FRAME) return; last=t; circuit(); list.forEach(function(s){ if(s.vis) s.draw(t/1000); }); })(0);
 })();
 </script><script type="module" src="assets/academy-3d.js"></script>
-<script src="assets/i18n.js?v=5"></script>
+<script src="assets/i18n.js?v=6"></script>
 <script>
 /* Pfotenspur: leuchtende Pfotenabdrücke laufen abwechselnd links/rechts um den Rand und verblassen */
 (function(){
@@ -475,6 +518,87 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
   if(window.ResizeObserver) new ResizeObserver(size).observe(box);
   if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(box);
   requestAnimationFrame(frame);
+})();
+</script>
+
+<script id="mc-shop-js">
+(function(){
+  var MAIL='uhotz@vibrationsacademy.com', KEY='va-merch-cart';
+  var cards=[].slice.call(document.querySelectorAll('.mc-card[data-id]'));
+  if(!cards.length) return;
+  function L(){ return window.vaLang==='en' ? 'en' : 'de'; }
+  var T={de:{one:'Einheitsgröße',pick:'Bitte zuerst eine Größe wählen.',add:'In den Anfrage-Korb',added:'Hinzugefügt ✓',size:'Größe',qty:'Menge',fab:'Anfrage-Korb',title:'Ihr Anfrage-Korb',sub:'Unverbindlich – wir melden uns mit Preisen und Lieferzeit.',empty:'Noch nichts ausgewählt.',rm:'Entfernen',name:'Name',firm:'Firma (optional)',msg:'Nachricht (optional)',send:'Anfrage per E-Mail senden',clear:'Korb leeren',hint:'Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sie können sie vor dem Absenden noch ändern.',close:'Schließen',subj:'Merch-Anfrage Lady Power Collection',hello:'Hallo,\n\nich möchte folgende Artikel unverbindlich anfragen:\n',bye:'\nBitte senden Sie mir Preise und Lieferzeit.\n\nViele Grüße\n',x:'×'},
+         en:{one:'One size',pick:'Please choose a size first.',add:'Add to enquiry',added:'Added ✓',size:'Size',qty:'Qty',fab:'Enquiry basket',title:'Your enquiry basket',sub:'Non-binding – we will get back to you with prices and delivery time.',empty:'Nothing selected yet.',rm:'Remove',name:'Name',firm:'Company (optional)',msg:'Message (optional)',send:'Send enquiry by email',clear:'Empty basket',hint:'Your email program opens with the finished enquiry. You can still edit it before sending.',close:'Close',subj:'Merch enquiry Lady Power Collection',hello:'Hello,\n\nI would like to make a non-binding enquiry for the following items:\n',bye:'\nPlease send me prices and delivery time.\n\nBest regards\n',x:'×'}};
+  function t(k){ return T[L()][k]; }
+  var cart=[]; try{ cart=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ cart=[]; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cart)); }catch(e){} }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+
+  var info={};
+  cards.forEach(function(c){
+    var id=c.dataset.id, sizes=c.dataset.sizes?c.dataset.sizes.split(','):[];
+    var img=c.querySelector('img'); info[id]={card:c,img:img.getAttribute('src')};
+    var fb=c.querySelector('.mc-btn'); if(fb) fb.classList.add('mc-fallback');
+    var o=el('div','mc-opt'), sel=null, q=1;
+    var sz=el('div','mc-sz'); sz.setAttribute('role','group');
+    if(sizes.length){ sizes.forEach(function(s){ var b=el('button',null,s); b.type='button'; b.setAttribute('aria-pressed','false');
+        b.addEventListener('click',function(){ sel=s; [].forEach.call(sz.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); err.textContent=''; }); sz.appendChild(b); }); }
+    else { sz.appendChild(el('span','mc-one','')); sel='–'; }
+    var row=el('div','mc-row'), qw=el('div','mc-qty'), mi=el('button',null,'−'), qv=el('span',null,'1'), pl=el('button',null,'+');
+    mi.type=pl.type='button'; mi.addEventListener('click',function(){ q=Math.max(1,q-1); qv.textContent=q; }); pl.addEventListener('click',function(){ q=Math.min(99,q+1); qv.textContent=q; });
+    qw.appendChild(mi); qw.appendChild(qv); qw.appendChild(pl);
+    var add=el('button','mc-btn mc-add',''); add.type='button';
+    var err=el('div','mc-err',''); err.setAttribute('aria-live','polite');
+    add.addEventListener('click',function(){
+      if(!sel){ err.textContent=t('pick'); return; }
+      var ex=cart.filter(function(i){return i.id===id&&i.size===sel;})[0];
+      if(ex) ex.qty=Math.min(99,ex.qty+q); else cart.push({id:id,size:sel,qty:q});
+      save(); renderFab(true); add.textContent=t('added'); add.classList.add('ok');
+      setTimeout(function(){ add.classList.remove('ok'); add.textContent=t('add'); },1400);
+    });
+    row.appendChild(qw); row.appendChild(add);
+    o.appendChild(sz); o.appendChild(row); o.appendChild(err); c.appendChild(o);
+    c._labels=function(){ var one=sz.querySelector('.mc-one'); if(one) one.textContent=t('one'); add.textContent=t('add'); sz.setAttribute('aria-label',t('size')); qw.setAttribute('aria-label',t('qty')); mi.setAttribute('aria-label','−'); pl.setAttribute('aria-label','+'); };
+  });
+  function nameOf(id){ return info[id].card.querySelector('h3').textContent; }
+
+  var fab=el('button','mc-fab'); fab.type='button'; fab.hidden=true; document.body.appendChild(fab);
+  var dlg=el('div','mc-dlg'); dlg.hidden=true; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true');
+  var pan=el('div','mc-pan'); dlg.appendChild(pan); document.body.appendChild(dlg);
+  var form={name:'',firm:'',msg:''};
+  function count(){ return cart.reduce(function(a,i){return a+i.qty;},0); }
+  function renderFab(bump){ var n=count(); fab.hidden=n===0; fab.innerHTML=''; fab.appendChild(document.createTextNode(t('fab')+' ')); fab.appendChild(el('b',null,String(n)));
+    if(bump){ fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); } }
+  function renderPan(){
+    pan.innerHTML='';
+    var x=el('button','mc-x',t('x')); x.type='button'; x.setAttribute('aria-label',t('close')); x.addEventListener('click',close); pan.appendChild(x);
+    pan.appendChild(el('h3',null,t('title'))); pan.appendChild(el('p','sub',t('sub')));
+    if(!cart.length) pan.appendChild(el('p','mc-empty',t('empty')));
+    cart.forEach(function(i,idx){ var li=el('div','mc-li'), im=el('img'); im.src=info[i.id].img; im.alt='';
+      var n=el('div','n',nameOf(i.id)); n.appendChild(el('small',null,(i.size==='–'?t('one'):t('size')+' '+i.size)+' · '+t('qty')+' '+i.qty));
+      var rm=el('button','rm',t('rm')); rm.type='button'; rm.addEventListener('click',function(){ cart.splice(idx,1); save(); renderFab(); renderPan(); });
+      li.appendChild(im); li.appendChild(n); li.appendChild(rm); pan.appendChild(li); });
+    var f=el('div','mc-form');
+    [['name','input'],['firm','input'],['msg','textarea']].forEach(function(p){ var lb=el('label',null,t(p[0])), inp=el(p[1]); inp.value=form[p[0]]; if(p[1]==='textarea') inp.rows=3;
+      inp.addEventListener('input',function(){ form[p[0]]=inp.value; }); lb.appendChild(inp); f.appendChild(lb); });
+    var send=el('button','mc-send',t('send')); send.type='button'; send.disabled=!cart.length; send.addEventListener('click',sendMail);
+    var clr=el('button','mc-clear',t('clear')); clr.type='button'; clr.addEventListener('click',function(){ cart=[]; save(); renderFab(); renderPan(); });
+    f.appendChild(send); f.appendChild(el('p','mc-hint',t('hint'))); if(cart.length) f.appendChild(clr); pan.appendChild(f);
+  }
+  function sendMail(){
+    var lines=cart.map(function(i){ return '- '+i.qty+' × '+nameOf(i.id)+(i.size==='–'?' ('+t('one')+')':' – '+t('size')+' '+i.size); }).join('\n');
+    var body=t('hello')+'\n'+lines+'\n'+(form.msg?'\n'+form.msg+'\n':'')+t('bye')+(form.name||'')+(form.firm?'\n'+form.firm:'');
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t('subj'))+'&body='+encodeURIComponent(body);
+  }
+  var last=null;
+  function open(){ last=document.activeElement; renderPan(); dlg.hidden=false; document.body.style.overflow='hidden'; var x=pan.querySelector('.mc-x'); if(x) x.focus(); }
+  function close(){ dlg.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
+  fab.addEventListener('click',open);
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!dlg.hidden) close(); });
+  function relabel(){ cards.forEach(function(c){ c._labels(); }); renderFab(); if(!dlg.hidden) renderPan(); }
+  document.addEventListener('va-lang',function(){ setTimeout(relabel,0); });
+  relabel();
 })();
 </script>
 </body></html>
