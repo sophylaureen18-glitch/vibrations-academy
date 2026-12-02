@@ -315,6 +315,20 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
 .mc-clear{border:0;background:none;color:#8C97A8;font-size:13px;cursor:pointer;text-decoration:underline;justify-self:start}
 .mc-hint{font-size:12.5px;color:#8C97A8;line-height:1.5}
 @media (max-width:760px){.mc-sz button{min-width:34px;height:30px;font-size:12px}.mc-fab{right:12px;bottom:12px;padding:10px 14px}}
+/* Merch-Shop: Groessentabelle + Kopieren */
+.mc-szl{align-self:flex-start;border:0;background:none;padding:0;color:#FACC15;font:600 12.5px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mc-szl:hover{color:#FFE066}
+.mc-tbl{margin:14px 0 6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.mc-tbl.on{border-color:#FACC15;box-shadow:0 0 0 1px rgba(250,204,21,.35)}
+.mc-tbl h4{margin:0 0 8px;font-size:15px;color:#fff}
+.mc-tbl table{width:100%;border-collapse:collapse;font-size:13.5px;color:#E6ECF4}
+.mc-tbl th,.mc-tbl td{padding:6px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.mc-tbl th{color:#8C97A8;font-weight:600}.mc-tbl td:first-child,.mc-tbl th:first-child{text-align:left}
+.mc-tbl td:first-child{font-weight:700;color:#FACC15}
+.mc-back{border:0;background:none;padding:0;margin:0 0 12px;color:#AFBACA;font-size:13px;cursor:pointer;text-decoration:underline}
+.mc-copy{padding:11px 18px;border:1px solid #FACC15;border-radius:999px;background:none;color:#FACC15;font:700 14px Inter,sans-serif;cursor:pointer}
+.mc-copy:disabled{opacity:.45;cursor:not-allowed}.mc-copy.ok{border-color:#39FF88;color:#39FF88}
+.mc-hint a{color:#FACC15}
 </style><link rel="stylesheet" href="assets/fonts.css">
 </head><body>
 <section class="ac-hero"><canvas class="ac-bg ac-3d" data-panels='[{"url":"assets/fa-collage.jpg","ar":1.3333},{"url":"assets/fa-brille.jpg","ar":1.5004},{"url":"assets/fa-portrait.jpg","ar":1.5004}]' aria-label="3D-Motiv: Models in Vibrations-Hoodies und -Shirts vor Generatoren. Ein Seitenbild anklicken, um es in die Mitte zu holen."></canvas>
@@ -527,8 +541,13 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
   var cards=[].slice.call(document.querySelectorAll('.mc-card[data-id]'));
   if(!cards.length) return;
   function L(){ return window.vaLang==='en' ? 'en' : 'de'; }
-  var T={de:{one:'Einheitsgröße',pick:'Bitte zuerst eine Größe wählen.',add:'In den Anfrage-Korb',added:'Hinzugefügt ✓',size:'Größe',qty:'Menge',fab:'Anfrage-Korb',title:'Ihr Anfrage-Korb',sub:'Unverbindlich – wir melden uns mit Preisen und Lieferzeit.',empty:'Noch nichts ausgewählt.',rm:'Entfernen',name:'Name',firm:'Firma (optional)',msg:'Nachricht (optional)',send:'Anfrage per E-Mail senden',clear:'Korb leeren',hint:'Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sie können sie vor dem Absenden noch ändern.',close:'Schließen',subj:'Merch-Anfrage Lady Power Collection',hello:'Hallo,\n\nich möchte folgende Artikel unverbindlich anfragen:\n',bye:'\nBitte senden Sie mir Preise und Lieferzeit.\n\nViele Grüße\n',x:'×'},
-         en:{one:'One size',pick:'Please choose a size first.',add:'Add to enquiry',added:'Added ✓',size:'Size',qty:'Qty',fab:'Enquiry basket',title:'Your enquiry basket',sub:'Non-binding – we will get back to you with prices and delivery time.',empty:'Nothing selected yet.',rm:'Remove',name:'Name',firm:'Company (optional)',msg:'Message (optional)',send:'Send enquiry by email',clear:'Empty basket',hint:'Your email program opens with the finished enquiry. You can still edit it before sending.',close:'Close',subj:'Merch enquiry Lady Power Collection',hello:'Hello,\n\nI would like to make a non-binding enquiry for the following items:\n',bye:'\nPlease send me prices and delivery time.\n\nBest regards\n',x:'×'}};
+  var T={de:{one:'Einheitsgröße',pick:'Bitte zuerst eine Größe wählen.',add:'In den Anfrage-Korb',added:'Hinzugefügt ✓',size:'Größe',qty:'Menge',fab:'Anfrage-Korb',title:'Ihr Anfrage-Korb',sub:'Unverbindlich – wir melden uns mit Preisen und Lieferzeit.',empty:'Noch nichts ausgewählt.',rm:'Entfernen',name:'Name',firm:'Firma (optional)',msg:'Nachricht (optional)',send:'Anfrage per E-Mail senden',clear:'Korb leeren',hint:'Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Sie können sie vor dem Absenden noch ändern.',close:'Schließen',subj:'Merch-Anfrage Lady Power Collection',hello:'Hallo,\n\nich möchte folgende Artikel unverbindlich anfragen:\n',bye:'\nBitte senden Sie mir Preise und Lieferzeit.\n\nViele Grüße\n',x:'×',
+           szl:'Größentabelle',szT:'Größentabelle',szSub:'Richtwerte in cm, flach gemessen. Brustbreite = von Achsel zu Achsel, Länge = von der Schulter bis zum Saum.',uni:'Unisex: T-Shirt, Longsleeve, Polo, Hoodies, Softshelljacke',lady:'Damen-Shirt (taillierter Schnitt)',chest:'Brustbreite',len:'Länge',szNote:'Hoodies und die Softshelljacke fallen etwa 2–3 cm weiter aus. Tipp: Legen Sie ein gut sitzendes Shirt flach hin und vergleichen Sie. Die verbindliche Maßtabelle folgt, sobald der Produktionspartner feststeht.',back:'← Zurück zum Anfrage-Korb',copy:'Anfrage kopieren',copied:'Kopiert ✓',noMail:'Kein E-Mail-Programm? Kopieren Sie die Anfrage und senden Sie sie an ',orCall:' – oder rufen Sie uns an: ',to:'An'},
+         en:{one:'One size',pick:'Please choose a size first.',add:'Add to enquiry',added:'Added ✓',size:'Size',qty:'Qty',fab:'Enquiry basket',title:'Your enquiry basket',sub:'Non-binding – we will get back to you with prices and delivery time.',empty:'Nothing selected yet.',rm:'Remove',name:'Name',firm:'Company (optional)',msg:'Message (optional)',send:'Send enquiry by email',clear:'Empty basket',hint:'Your email program opens with the finished enquiry. You can still edit it before sending.',close:'Close',subj:'Merch enquiry Lady Power Collection',hello:'Hello,\n\nI would like to make a non-binding enquiry for the following items:\n',bye:'\nPlease send me prices and delivery time.\n\nBest regards\n',x:'×',
+           szl:'Size chart',szT:'Size chart',szSub:'Guide values in cm, measured flat. Chest width = armpit to armpit, length = shoulder to hem.',uni:'Unisex: T-shirt, long sleeve, polo, hoodies, softshell jacket',lady:'Women’s shirt (fitted cut)',chest:'Chest width',len:'Length',szNote:'Hoodies and the softshell jacket are about 2–3 cm wider. Tip: lay a well-fitting shirt flat and compare. The binding size chart will follow once the production partner is chosen.',back:'← Back to enquiry basket',copy:'Copy enquiry',copied:'Copied ✓',noMail:'No email program? Copy the enquiry and send it to ',orCall:' – or give us a call: ',to:'To'}};
+  var PHONE='+49 89 90 90 06 14', PHONE_HREF='tel:+498990900614';
+  var CHART={uni:[['XS',47,69],['S',50,71],['M',53,73],['L',56,75],['XL',59,77],['XXL',62,79],['3XL',65,81]],
+             lady:[['XS',41,60],['S',44,62],['M',47,64],['L',50,66],['XL',53,68],['XXL',56,70]]};
   function t(k){ return T[L()][k]; }
   var cart=[]; try{ cart=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ cart=[]; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cart)); }catch(e){} }
@@ -557,8 +576,10 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
       setTimeout(function(){ add.classList.remove('ok'); add.textContent=t('add'); },1400);
     });
     row.appendChild(qw); row.appendChild(add);
-    o.appendChild(sz); o.appendChild(row); o.appendChild(err); c.appendChild(o);
-    c._labels=function(){ var one=sz.querySelector('.mc-one'); if(one) one.textContent=t('one'); add.textContent=t('add'); sz.setAttribute('aria-label',t('size')); qw.setAttribute('aria-label',t('qty')); mi.setAttribute('aria-label','−'); pl.setAttribute('aria-label','+'); };
+    var szl=null;
+    if(sizes.length){ szl=el('button','mc-szl',''); szl.type='button'; szl.addEventListener('click',function(){ openSizes(id==='damen-shirt'?'lady':'uni'); }); }
+    o.appendChild(sz); if(szl) o.appendChild(szl); o.appendChild(row); o.appendChild(err); c.appendChild(o);
+    c._labels=function(){ if(szl) szl.textContent=t('szl'); var one=sz.querySelector('.mc-one'); if(one) one.textContent=t('one'); add.textContent=t('add'); sz.setAttribute('aria-label',t('size')); qw.setAttribute('aria-label',t('qty')); mi.setAttribute('aria-label','−'); pl.setAttribute('aria-label','+'); };
   });
   function nameOf(id){ return info[id].card.querySelector('h3').textContent; }
 
@@ -569,7 +590,34 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
   function count(){ return cart.reduce(function(a,i){return a+i.qty;},0); }
   function renderFab(bump){ var n=count(); fab.hidden=n===0; fab.innerHTML=''; fab.appendChild(document.createTextNode(t('fab')+' ')); fab.appendChild(el('b',null,String(n)));
     if(bump){ fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); } }
+  var mode='cart', focusTbl='uni';
+  function renderSizes(){
+    pan.innerHTML='';
+    var x=el('button','mc-x',t('x')); x.type='button'; x.setAttribute('aria-label',t('close')); x.addEventListener('click',close); pan.appendChild(x);
+    pan.appendChild(el('h3',null,t('szT'))); pan.appendChild(el('p','sub',t('szSub')));
+    if(cart.length){ var bk=el('button','mc-back',t('back')); bk.type='button'; bk.addEventListener('click',function(){ mode='cart'; renderPan(); }); pan.appendChild(bk); }
+    ['uni','lady'].forEach(function(k){
+      var box=el('div','mc-tbl'+(k===focusTbl?' on':'')); box.appendChild(el('h4',null,t(k)));
+      var tb=el('table'), hr=el('tr'); [t('size'),t('chest'),t('len')].forEach(function(h){ var th=el('th',null,h); th.scope='col'; hr.appendChild(th); });
+      var th=el('thead'); th.appendChild(hr); tb.appendChild(th); var bd=el('tbody');
+      CHART[k].forEach(function(r){ var tr=el('tr'); tr.appendChild(el('td',null,r[0])); tr.appendChild(el('td',null,r[1]+' cm')); tr.appendChild(el('td',null,r[2]+' cm')); bd.appendChild(tr); });
+      tb.appendChild(bd); box.appendChild(tb); pan.appendChild(box);
+    });
+    pan.appendChild(el('p','mc-hint',t('szNote')));
+  }
+  function openSizes(k){ focusTbl=k; mode='sizes'; open(); var on=pan.querySelector('.mc-tbl.on'); if(on&&k==='lady') on.scrollIntoView({block:'nearest'}); }
+  function mailText(){
+    var lines=cart.map(function(i){ return '- '+i.qty+' × '+nameOf(i.id)+(i.size==='–'?' ('+t('one')+')':' – '+t('size')+' '+i.size); }).join('\n');
+    return t('hello')+'\n'+lines+'\n'+(form.msg?'\n'+form.msg+'\n':'')+t('bye')+(form.name||'')+(form.firm?'\n'+form.firm:'');
+  }
+  function copyReq(btn){
+    var txt=t('to')+': '+MAIL+'\n'+t('subj')+'\n\n'+mailText();
+    function done(){ btn.textContent=t('copied'); btn.classList.add('ok'); setTimeout(function(){ btn.textContent=t('copy'); btn.classList.remove('ok'); },1800); }
+    function legacy(){ var ta=el('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; pan.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} pan.removeChild(ta); }
+    try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(done,legacy); } else legacy(); }catch(e){ legacy(); }
+  }
   function renderPan(){
+    if(mode==='sizes') return renderSizes();
     pan.innerHTML='';
     var x=el('button','mc-x',t('x')); x.type='button'; x.setAttribute('aria-label',t('close')); x.addEventListener('click',close); pan.appendChild(x);
     pan.appendChild(el('h3',null,t('title'))); pan.appendChild(el('p','sub',t('sub')));
@@ -583,17 +631,19 @@ body{background:#000;font-family:Inter,system-ui,sans-serif;color:#E6ECF4}
       inp.addEventListener('input',function(){ form[p[0]]=inp.value; }); lb.appendChild(inp); f.appendChild(lb); });
     var send=el('button','mc-send',t('send')); send.type='button'; send.disabled=!cart.length; send.addEventListener('click',sendMail);
     var clr=el('button','mc-clear',t('clear')); clr.type='button'; clr.addEventListener('click',function(){ cart=[]; save(); renderFab(); renderPan(); });
-    f.appendChild(send); f.appendChild(el('p','mc-hint',t('hint'))); if(cart.length) f.appendChild(clr); pan.appendChild(f);
+    var cp=el('button','mc-copy',t('copy')); cp.type='button'; cp.disabled=!cart.length; cp.addEventListener('click',function(){ copyReq(cp); });
+    var nm=el('p','mc-hint',t('noMail')), ma=el('a',null,MAIL), ph=el('a',null,PHONE); ma.href='mailto:'+MAIL; ph.href=PHONE_HREF;
+    nm.appendChild(ma); nm.appendChild(document.createTextNode(t('orCall'))); nm.appendChild(ph); nm.appendChild(document.createTextNode('.'));
+    f.appendChild(send); f.appendChild(el('p','mc-hint',t('hint'))); f.appendChild(cp); f.appendChild(nm); if(cart.length) f.appendChild(clr); pan.appendChild(f);
+    var szb=el('button','mc-szl',t('szl')); szb.type='button'; szb.style.marginTop='14px'; szb.addEventListener('click',function(){ mode='sizes'; renderPan(); }); pan.appendChild(szb);
   }
   function sendMail(){
-    var lines=cart.map(function(i){ return '- '+i.qty+' × '+nameOf(i.id)+(i.size==='–'?' ('+t('one')+')':' – '+t('size')+' '+i.size); }).join('\n');
-    var body=t('hello')+'\n'+lines+'\n'+(form.msg?'\n'+form.msg+'\n':'')+t('bye')+(form.name||'')+(form.firm?'\n'+form.firm:'');
-    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t('subj'))+'&body='+encodeURIComponent(body);
+    location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(t('subj'))+'&body='+encodeURIComponent(mailText());
   }
   var last=null;
-  function open(){ last=document.activeElement; renderPan(); dlg.hidden=false; document.body.style.overflow='hidden'; var x=pan.querySelector('.mc-x'); if(x) x.focus(); }
+  function open(){ if(!dlg.hidden){ renderPan(); return; } last=document.activeElement; renderPan(); dlg.hidden=false; document.body.style.overflow='hidden'; var x=pan.querySelector('.mc-x'); if(x) x.focus(); }
   function close(){ dlg.hidden=true; document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
-  fab.addEventListener('click',open);
+  fab.addEventListener('click',function(){ mode='cart'; open(); });
   dlg.addEventListener('click',function(e){ if(e.target===dlg) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!dlg.hidden) close(); });
   function relabel(){ cards.forEach(function(c){ c._labels(); }); renderFab(); if(!dlg.hidden) renderPan(); }
